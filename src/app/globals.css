@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f7f1e5;
+  --color-sand: #ece2cd;
+  --color-ink: #1e1028;
+
+  --color-plum-950: #1f0833;
+  --color-plum-900: #2e0f47;
+  --color-plum-800: #3e1459;
+  --color-plum-700: #4f1a73;
+  --color-plum-600: #6a2a96;
+  --color-plum-100: #eadcf4;
+
+  --color-gold-300: #f2cf63;
+  --color-gold-400: #e7b92c;
+  --color-gold-500: #d0a01a;
+  --color-gold-700: #8a6a0c;
+
+  --font-sans: var(--font-montserrat);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-plum-950);
+}
+
+/* Flat, hard-edged "stamp" shadow */
+.stamp {
+  box-shadow: 8px 8px 0 0 var(--color-gold-400);
+}
+.stamp-plum {
+  box-shadow: 8px 8px 0 0 var(--color-plum-800);
+}
+
+/* Highlighter bar under a word */
+.marker {
+  background-image: linear-gradient(var(--color-gold-400), var(--color-gold-400));
+  background-repeat: no-repeat;
+  background-size: 100% 0.28em;
+  background-position: 0 92%;
+}
+
+/* Outlined big numerals */
+.outline-num {
+  -webkit-text-stroke: 2px var(--color-plum-700);
+  color: transparent;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker {
+  animation: slide 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ticker {
+    animation: none;
+  }
+}
