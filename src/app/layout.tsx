@@ -52,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${montserrat.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${montserrat.variable} antialiased`}>
       <body className="min-h-screen bg-paper font-sans text-ink">{children}</body>
     </html>
   );

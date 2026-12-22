@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { Consultants } from "@/components/Consultants";
 import { Contact } from "@/components/Contact";
 import { Estate } from "@/components/Estate";
 import { FloatingWhatsApp, Footer } from "@/components/Footer";
@@ -17,6 +18,7 @@ export default function Home() {
         <Estate />
         <Plans />
         <Process />
+        <Consultants />
         <Contact />
       </main>
       <Footer />

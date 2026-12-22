@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Menu, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { SITE } from "@/lib/site";
@@ -10,6 +11,7 @@ const LINKS = [
   { href: "#estate", label: "The Estate" },
   { href: "#plans", label: "Plans" },
   { href: "#process", label: "How It Works" },
+  { href: "#consultants", label: "Consultants" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -43,6 +45,12 @@ export function Header() {
             <Phone className="h-4 w-4" />
             {SITE.phoneDisplay}
           </a>
+          <Link
+            href="/portal/login"
+            className="border-2 border-white/40 px-4 py-2.5 text-xs font-extrabold uppercase tracking-widest text-white transition-colors hover:border-gold-400 hover:text-gold-400"
+          >
+            Log in
+          </Link>
           <a
             href="#contact"
             className="bg-gold-400 px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-plum-950 transition-colors hover:bg-gold-300"
@@ -77,10 +85,17 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <Link
+            href="/portal/login"
+            onClick={() => setOpen(false)}
+            className="mt-6 block border-2 border-white/40 px-6 py-3.5 text-center text-sm font-extrabold uppercase tracking-widest text-white"
+          >
+            Consultant log in
+          </Link>
           <a
             href="#contact"
             onClick={() => setOpen(false)}
-            className="mt-6 block bg-gold-400 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-widest text-plum-950"
+            className="mt-3 block bg-gold-400 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-widest text-plum-950"
           >
             Invest Today
           </a>

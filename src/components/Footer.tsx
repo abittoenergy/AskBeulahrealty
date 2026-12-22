@@ -28,7 +28,9 @@ export function Footer() {
             ["#estate", "The Estate"],
             ["#plans", "Plans"],
             ["#process", "How It Works"],
+            ["#consultants", "Consultants"],
             ["#contact", "Contact"],
+            ["/portal/login", "Consultant log in"],
           ].map(([href, label]) => (
             <a key={href} href={href} className="transition-colors hover:text-gold-400">
               {label}

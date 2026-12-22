@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Phone, Send } from "lucide-react";
 import { PLANS, SITE, whatsappLink } from "@/lib/site";
+import { submitEnquiry } from "@/app/actions/enquiry";
 import { Reveal } from "./Reveal";
 import {
   FacebookIcon,
@@ -43,6 +44,9 @@ export function Contact() {
       .filter(Boolean)
       .join("\n");
 
+    // Save the enquiry for the team, and open WhatsApp straight away so the
+    // browser doesn't block the new tab. A failed save never stops the chat.
+    void submitEnquiry(data).catch(() => undefined);
     window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
   }
 
