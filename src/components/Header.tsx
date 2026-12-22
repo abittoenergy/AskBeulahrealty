@@ -8,10 +8,10 @@ import { SITE } from "@/lib/site";
 
 const LINKS = [
   { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#properties", label: "Properties" },
   { href: "#estate", label: "The Estate" },
   { href: "#plans", label: "Plans" },
-  { href: "#process", label: "How It Works" },
-  { href: "#consultants", label: "Consultants" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -21,26 +21,26 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-gold-400 bg-plum-900">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" aria-label="AskBeulah Realty home" onClick={() => setOpen(false)}>
+        <a href="#top" className="shrink-0" aria-label="AskBeulah Realty home" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex 2xl:gap-8">
           {LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-xs font-bold uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-gold-400"
+              className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-gold-400"
             >
               {l.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden shrink-0 items-center gap-4 xl:flex 2xl:gap-6">
           <a
             href={`tel:${SITE.phoneTel}`}
-            className="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-gold-400"
+            className="hidden items-center gap-2 text-sm font-bold text-white hover:text-gold-400 2xl:inline-flex"
           >
             <Phone className="h-4 w-4" />
             {SITE.phoneDisplay}
@@ -61,7 +61,7 @@ export function Header() {
 
         <button
           type="button"
-          className="border-2 border-white/30 p-2 text-white lg:hidden"
+          className="border-2 border-white/30 p-2 text-white xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -71,7 +71,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav aria-label="Mobile" className="border-t border-plum-700 bg-plum-900 px-5 pb-8 pt-2 lg:hidden">
+        <nav aria-label="Mobile" className="border-t border-plum-700 bg-plum-900 px-5 pb-8 pt-2 xl:hidden">
           <ul>
             {LINKS.map((l) => (
               <li key={l.href}>

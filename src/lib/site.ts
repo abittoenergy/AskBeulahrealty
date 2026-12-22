@@ -5,6 +5,7 @@ export const SITE = {
   phoneDisplay: "0813 491 0724",
   phoneTel: "+2348134910724",
   whatsapp: "2348134910724",
+  email: "askbeulah001@gmail.com",
   handle: "@AskBeulahRealty",
   socials: {
     facebook: "https://facebook.com/AskBeulahRealty",

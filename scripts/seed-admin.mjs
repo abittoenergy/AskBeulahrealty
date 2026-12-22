@@ -2,14 +2,14 @@
 //
 //   npm run seed:admin
 //
-// Reads MONGODB_URI, ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD from .env.local.
+// Reads MONGODB_URI, ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD from .env or .env.local.
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 
 const { MONGODB_URI, ADMIN_NAME = "AskBeulah Admin", ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
 
 if (!MONGODB_URI || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
-  console.error("Set MONGODB_URI, ADMIN_EMAIL and ADMIN_PASSWORD in .env.local first.");
+  console.error("Set MONGODB_URI, ADMIN_EMAIL and ADMIN_PASSWORD in .env first.");
   process.exit(1);
 }
 if (ADMIN_PASSWORD.length < 8 || !/[A-Za-z]/.test(ADMIN_PASSWORD) || !/\d/.test(ADMIN_PASSWORD)) {

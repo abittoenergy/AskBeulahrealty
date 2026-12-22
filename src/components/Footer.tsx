@@ -25,9 +25,12 @@ export function Footer() {
         <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-xs font-bold uppercase tracking-widest">
           {[
             ["#about", "About"],
+            ["#services", "Services"],
+            ["#properties", "Properties"],
             ["#estate", "The Estate"],
             ["#plans", "Plans"],
             ["#process", "How It Works"],
+            ["#feedback", "Feedback"],
             ["#consultants", "Consultants"],
             ["#contact", "Contact"],
             ["/portal/login", "Consultant log in"],
@@ -38,9 +41,14 @@ export function Footer() {
           ))}
         </nav>
 
-        <a href={`tel:${SITE.phoneTel}`} className="text-2xl font-black tracking-tight text-white hover:text-gold-400">
-          {SITE.phoneDisplay}
-        </a>
+        <div className="md:text-right">
+          <a href={`tel:${SITE.phoneTel}`} className="text-2xl font-black tracking-tight text-white hover:text-gold-400">
+            {SITE.phoneDisplay}
+          </a>
+          <a href={`mailto:${SITE.email}`} className="mt-1 block text-sm font-bold text-white/70 hover:text-gold-400">
+            {SITE.email}
+          </a>
+        </div>
       </div>
       <div className="border-t border-plum-800 py-6 text-center text-xs font-medium text-white/45">
         <Copyright />

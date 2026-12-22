@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Phone, Send } from "lucide-react";
+import { Mail, Phone, Send } from "lucide-react";
 import { PLANS, SITE, whatsappLink } from "@/lib/site";
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { Reveal } from "./Reveal";
@@ -81,6 +81,21 @@ export function Contact() {
                   Call us
                 </span>
                 <span className="text-2xl font-black tracking-tight">{SITE.phoneDisplay}</span>
+              </span>
+            </a>
+
+            <a
+              href={`mailto:${SITE.email}`}
+              className="group flex items-center gap-5 border-2 border-plum-600 p-5 transition-colors hover:border-gold-400"
+            >
+              <span className="grid h-12 w-12 place-items-center bg-white text-plum-900">
+                <Mail className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-bold uppercase tracking-widest text-white/55">
+                  Email
+                </span>
+                <span className="block truncate text-lg font-black tracking-tight sm:text-xl">{SITE.email}</span>
               </span>
             </a>
 
