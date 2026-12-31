@@ -266,16 +266,3 @@ export const WHY_INVEST = [
   "Transparent documentation",
   "Professional real estate guidance",
 ] as const;
-
-export const TESTIMONIALS = [
-  {
-    name: "Erasmus Shammah",
-    quote:
-      "Working with this real estate team is an excellent experience. They are professional, responsive, transparent, and genuinely focused on helping clients find the right property. The entire process is smooth, from inspection to documentation and closing. Highly recommended for anyone looking for a trustworthy real estate company.",
-  },
-  {
-    name: "Yakubu Haruna",
-    quote:
-      "From the first conversation, I could tell they understood the real estate market. They helped me identify a property that actually made sense for my investment goals and handled the process professionally. Communication was excellent and everything went smoothly.",
-  },
-] as const;

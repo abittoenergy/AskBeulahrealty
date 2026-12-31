@@ -1,3 +1,4 @@
+import { requirePermission } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import { naira } from "@/lib/consultants";
 import { USER_STATUSES, USER_STATUS_LABELS } from "@/lib/constants";
@@ -8,6 +9,7 @@ import { ConsultantActions } from "@/components/admin/ConsultantActions";
 export const metadata: Metadata = { title: "Consultants" };
 
 export default async function ConsultantsPage({ searchParams }: PageProps<"/admin/consultants">) {
+  await requirePermission("consultants");
   const sp = await searchParams;
   const status = parseEnum(sp.status, USER_STATUSES);
   const page = parsePage(sp.page);

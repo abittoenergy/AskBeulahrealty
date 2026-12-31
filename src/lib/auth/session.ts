@@ -35,7 +35,7 @@ export async function readSession(): Promise<SessionPayload | null> {
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, key(), { algorithms: ["HS256"] });
-    if (!payload.sub || (payload.role !== "consultant" && payload.role !== "admin")) {
+    if (!payload.sub || (payload.role !== "consultant" && payload.role !== "admin" && payload.role !== "staff")) {
       return null;
     }
     return { sub: payload.sub, role: payload.role };

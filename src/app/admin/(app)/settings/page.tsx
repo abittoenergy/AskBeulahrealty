@@ -1,17 +1,18 @@
+import { requireAdmin } from "@/lib/auth/dal";
 import type { Metadata } from "next";
-import { getCurrentUser } from "@/lib/auth/dal";
 import { connectDB } from "@/lib/db";
 import { getSettings } from "@/lib/models/Setting";
 import { ActionForm, Checkbox, Field, SubmitButton } from "@/components/ui/form";
 import { Card, PageHeader } from "@/components/ui";
 import { getMailConfig } from "@/lib/mail/transport";
-import { adminChangePasswordAction, updateSettingsAction } from "../../actions";
+import { updateSettingsAction } from "../../actions";
 
 export const metadata: Metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
+  await requireAdmin();
   await connectDB();
-  const [settings, me] = await Promise.all([getSettings(), getCurrentUser()]);
+  const settings = await getSettings();
   const mail = (["noreply", "notify"] as const).map((p) => ({ profile: p, ok: Boolean(getMailConfig(p)) }));
 
   return (
@@ -62,14 +63,6 @@ export default async function SettingsPage() {
             <p className="mt-4 text-sm font-medium text-ink/60">SMTP details live in the server environment variables (see .env.example).</p>
           </Card>
 
-          <Card title={`Your password${me ? ` (${me.email})` : ""}`}>
-            <ActionForm action={adminChangePasswordAction}>
-              <Field name="current" label="Current password" type="password" required autoComplete="current-password" />
-              <Field name="password" label="New password" type="password" required autoComplete="new-password" hint="At least 8 characters, with a letter and a number." />
-              <Field name="confirm" label="Confirm new password" type="password" required autoComplete="new-password" />
-              <SubmitButton pendingLabel="Saving…">Change password</SubmitButton>
-            </ActionForm>
-          </Card>
         </div>
       </div>
     </>

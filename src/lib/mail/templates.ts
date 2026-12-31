@@ -155,3 +155,15 @@ export const mailCommissionPaid = (name: string, leadName: string, commission: s
       `Your commission of <strong>${esc(commission)}</strong> for <strong>${esc(leadName)}</strong> has been marked as paid.`,
     ],
   });
+
+export const mailStaffInvite = (name: string, url: string, role: "staff" | "admin") =>
+  layout({
+    subject: "You've been added to the AskBeulah Realty team",
+    heading: "Welcome to the team",
+    paragraphs: [
+      `Hi ${esc(name)},`,
+      `You now have ${role === "admin" ? "administrator" : "staff"} access to the AskBeulah Realty dashboard. Choose a password to finish setting up your account, then log in at the admin page.`,
+    ],
+    button: { label: "Choose your password", url },
+    footnote: "This link expires in 3 days. If you were not expecting this email, you can ignore it.",
+  });

@@ -1,5 +1,6 @@
 import { Logo } from "./Logo";
-import { SITE, whatsappLink } from "@/lib/site";
+import { MAPS_URL, SITE, whatsappLink } from "@/lib/site";
+import { MapPin } from "lucide-react";
 import { WhatsAppIcon } from "./icons";
 
 async function Copyright() {
@@ -11,42 +12,73 @@ async function Copyright() {
   );
 }
 
-export function Footer() {
+const EXPLORE: [string, string][] = [
+  ["#about", "About"],
+  ["#services", "Services"],
+  ["#properties", "Properties"],
+  ["#plans", "Plans"],
+  ["/blog", "Blog"],
+];
+
+const MORE: [string, string][] = [
+  ["#process", "How it works"],
+  ["#consultants", "Consultants"],
+  ["#contact", "Contact"],
+  ["/portal/login", "Consultant log in"],
+];
+
+export function Footer({ home = "" }: { home?: "" | "/" }) {
+  const to = (href: string) => (href.startsWith("#") ? `${home}${href}` : href);
+  const linkCls = "text-sm font-semibold text-white/70 transition-colors hover:text-gold-400";
+  const headCls = "text-xs font-extrabold uppercase tracking-[0.25em] text-gold-400";
+
   return (
     <footer className="border-t-4 border-gold-400 bg-plum-950 text-white/70">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
-        <div>
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-12">
+        <div className="md:col-span-5">
           <Logo />
-          <p className="mt-4 text-sm font-bold uppercase tracking-widest text-gold-400">
-            {SITE.slogan}
-          </p>
+          <p className="mt-5 text-sm font-bold uppercase tracking-widest text-gold-400">{SITE.slogan}</p>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-xs font-bold uppercase tracking-widest">
-          {[
-            ["#about", "About"],
-            ["#services", "Services"],
-            ["#properties", "Properties"],
-            ["#estate", "The Estate"],
-            ["#plans", "Plans"],
-            ["#process", "How It Works"],
-            ["#feedback", "Feedback"],
-            ["#consultants", "Consultants"],
-            ["#contact", "Contact"],
-            ["/portal/login", "Consultant log in"],
-          ].map(([href, label]) => (
-            <a key={href} href={href} className="transition-colors hover:text-gold-400">
-              {label}
-            </a>
-          ))}
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 md:col-span-3">
+          <ul className="space-y-3">
+            <li className={headCls}>Explore</li>
+            {EXPLORE.map(([href, label]) => (
+              <li key={href}>
+                <a href={to(href)} className={linkCls}>{label}</a>
+              </li>
+            ))}
+          </ul>
+          <ul className="space-y-3">
+            <li className={headCls}>More</li>
+            {MORE.map(([href, label]) => (
+              <li key={href}>
+                <a href={to(href)} className={linkCls}>{label}</a>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="md:text-right">
-          <a href={`tel:${SITE.phoneTel}`} className="text-2xl font-black tracking-tight text-white hover:text-gold-400">
+        <div className="space-y-4 md:col-span-4">
+          <p className={headCls}>Get in touch</p>
+          <a href={`tel:${SITE.phoneTel}`} className="block text-2xl font-black tracking-tight text-white hover:text-gold-400">
             {SITE.phoneDisplay}
           </a>
-          <a href={`mailto:${SITE.email}`} className="mt-1 block text-sm font-bold text-white/70 hover:text-gold-400">
+          <a href={`mailto:${SITE.email}`} className="block text-sm font-semibold text-white/70 hover:text-gold-400">
             {SITE.email}
+          </a>
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-2 text-sm font-medium leading-snug text-white/70 transition-colors hover:text-gold-400"
+          >
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" aria-hidden />
+            <span>
+              {SITE.address.street}
+              <br />
+              {SITE.address.city}
+            </span>
           </a>
         </div>
       </div>

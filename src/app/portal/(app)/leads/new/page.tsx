@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PLAN_IDS, PLAN_LABELS } from "@/lib/constants";
+import { getPublicPlans } from "@/lib/content";
 import { ActionForm, Field, SubmitButton } from "@/components/ui/form";
 import { Card, PageHeader } from "@/components/ui";
 import { createLeadAction } from "../../../actions";
 
 export const metadata: Metadata = { title: "Add a lead" };
 
-export default function NewLeadPage() {
+export default async function NewLeadPage() {
+  const plans = await getPublicPlans();
   return (
     <>
       <PageHeader
@@ -30,7 +31,7 @@ export default function NewLeadPage() {
             name="plan"
             label="Plan they are leaning towards"
             as="select"
-            options={[{ value: "", label: "Not sure yet" }, ...PLAN_IDS.map((p) => ({ value: p, label: PLAN_LABELS[p] }))]}
+            options={[{ value: "", label: "Not sure yet" }, ...plans.map((p) => ({ value: p.id, label: `${p.label} (${p.price})` }))]}
           />
           <Field
             name="message"

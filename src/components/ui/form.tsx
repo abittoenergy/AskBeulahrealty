@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useActionState, useContext, type ReactNode } from "react";
+import { createContext, useActionState, useContext, useEffect, useRef, type ReactNode } from "react";
 import type { FormState } from "@/lib/form-state";
 
 type Ctx = { state: FormState; pending: boolean };
@@ -14,16 +14,23 @@ export function ActionForm({
   children,
   className = "space-y-5",
   hideAlert = false,
+  resetOnSuccess = false,
 }: {
   action: Action;
   children: ReactNode;
   className?: string;
   hideAlert?: boolean;
+  /** Clears the inputs after a successful save. Use on "add" forms. */
+  resetOnSuccess?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(action, {});
+  const ref = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (resetOnSuccess && state.success) ref.current?.reset();
+  }, [resetOnSuccess, state]);
   return (
     <FormCtx.Provider value={{ state, pending }}>
-      <form action={formAction} className={className} noValidate={false}>
+      <form ref={ref} action={formAction} className={className} noValidate={false}>
         {!hideAlert && <FormAlert />}
         {children}
       </form>
@@ -153,17 +160,20 @@ export function Checkbox({
   label,
   hint,
   defaultChecked,
+  value,
 }: {
   name: string;
   label: string;
   hint?: string;
   defaultChecked?: boolean;
+  value?: string;
 }) {
   return (
     <label className="flex cursor-pointer items-start gap-3">
       <input
         type="checkbox"
         name={name}
+        value={value}
         defaultChecked={defaultChecked}
         className="mt-1 h-5 w-5 shrink-0 accent-plum-700"
       />

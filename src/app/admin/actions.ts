@@ -6,7 +6,7 @@ import { connectDB } from "@/lib/db";
 import { User } from "@/lib/models/User";
 import { Lead } from "@/lib/models/Lead";
 import { Setting, getSettings } from "@/lib/models/Setting";
-import { assertActive } from "@/lib/auth/dal";
+import { assertActive, assertPermission, assertStaff } from "@/lib/auth/dal";
 import { createSession } from "@/lib/auth/session";
 import { hashPassword, verifyPassword } from "@/lib/auth/crypto";
 import { naira } from "@/lib/consultants";
@@ -41,7 +41,7 @@ export async function adminLoginAction(_: FormState, formData: FormData): Promis
   }
 
   await connectDB();
-  const user = await User.findOne({ email, role: "admin" }).select("+passwordHash");
+  const user = await User.findOne({ email, role: { $in: ["admin", "staff"] } }).select("+passwordHash");
   const ok = await verifyPassword(password, user?.passwordHash ?? (await getDummyHash()));
   if (!user || !ok || user.status !== "active") {
     return { error: "Incorrect email or password.", values: { email } };
@@ -49,7 +49,7 @@ export async function adminLoginAction(_: FormState, formData: FormData): Promis
 
   user.lastLoginAt = new Date();
   await user.save();
-  await createSession(String(user._id), "admin");
+  await createSession(String(user._id), user.role);
   redirect("/admin");
 }
 
@@ -58,7 +58,7 @@ export async function adminLoginAction(_: FormState, formData: FormData): Promis
 /* ------------------------------------------------------------------ */
 
 export async function setConsultantStatusAction(formData: FormData) {
-  const admin = await assertActive("admin");
+  const admin = await assertPermission("consultants");
   const id = objectId.parse(formData.get("id"));
   const status = String(formData.get("status"));
   if (status !== "active" && status !== "suspended") throw new Error("Invalid status");
@@ -89,7 +89,7 @@ export async function setConsultantStatusAction(formData: FormData) {
 /* ------------------------------------------------------------------ */
 
 export async function updateLeadAction(_: FormState, formData: FormData): Promise<FormState> {
-  await assertActive("admin");
+  await assertPermission("leads");
   const values = formDataToObject(formData);
   const parsed = leadUpdateSchema.safeParse(values);
   if (!parsed.success) return invalid(parsed.error, values);
@@ -154,7 +154,7 @@ export async function updateLeadAction(_: FormState, formData: FormData): Promis
 }
 
 export async function markCommissionPaidAction(formData: FormData) {
-  await assertActive("admin");
+  await assertPermission("commissions");
   const id = objectId.parse(formData.get("id"));
 
   await connectDB();
@@ -194,7 +194,7 @@ export async function updateSettingsAction(_: FormState, formData: FormData): Pr
 }
 
 export async function adminChangePasswordAction(_: FormState, formData: FormData): Promise<FormState> {
-  const me = await assertActive("admin");
+  const me = await assertStaff();
   const values = formDataToObject(formData);
   const parsed = changePasswordSchema.safeParse(values);
   if (!parsed.success) return invalid(parsed.error, values);

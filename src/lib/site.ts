@@ -6,6 +6,10 @@ export const SITE = {
   phoneTel: "+2348134910724",
   whatsapp: "2348134910724",
   email: "askbeulah001@gmail.com",
+  address: {
+    street: "20 Peremabiri Str. D-line, Opp. Brooklyn Hotel",
+    city: "Port Harcourt, Rivers State",
+  },
   handle: "@AskBeulahRealty",
   socials: {
     facebook: "https://facebook.com/AskBeulahRealty",
@@ -20,33 +24,6 @@ export const ESTATE = {
   location: "Trans-Woji, Port Harcourt",
 } as const;
 
-export const PLANS = [
-  {
-    id: "3-months",
-    label: "3 Months",
-    price: "₦45M",
-    note: "Pay within 3 months and pay the least. This is the lowest price on offer.",
-    tag: "Lowest price",
-    featured: true,
-  },
-  {
-    id: "6-months",
-    label: "6 Months",
-    price: "₦47M",
-    note: "Half a year to settle up, for ₦2M more than the 3-month price.",
-    tag: null,
-    featured: false,
-  },
-  {
-    id: "12-months",
-    label: "12 Months",
-    price: "₦50M",
-    note: "A full year to pay, if you want the lightest monthly load.",
-    tag: null,
-    featured: false,
-  },
-] as const;
-
 export const AMENITIES = [
   { icon: "power", title: "Dependable Power Supply", text: "Light that stays on." },
   { icon: "water", title: "Water Supply", text: "Water provision for the estate." },
@@ -60,3 +37,15 @@ export const AMENITIES = [
 export function whatsappLink(message: string) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+
+const MAP_QUERY = "20 Peremabiri Street, D-Line, Port Harcourt, Rivers State, Nigeria";
+
+/**
+ * Where the address links to. To send people to the Google Business profile instead,
+ * set NEXT_PUBLIC_GOOGLE_MAPS_URL to the profile's share link.
+ */
+export const MAPS_URL =
+  process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ||
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
+
+export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;

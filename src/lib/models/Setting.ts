@@ -8,6 +8,9 @@ const settingSchema = new Schema(
     commissionRate: { type: Number, default: 0, min: 0, max: 100 },
     /** When true, new consultants wait for admin approval after verifying their email. */
     requireApproval: { type: Boolean, default: true },
+    /** The starter plans and testimonials are added to the database once, then owned by the admins. */
+    plansSeeded: { type: Boolean, default: false },
+    feedbackSeeded: { type: Boolean, default: false },
   },
   { timestamps: true },
 );

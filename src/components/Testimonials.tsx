@@ -1,8 +1,9 @@
 import { Quote, Star } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { TESTIMONIALS } from "@/lib/properties";
+import type { PublicTestimonial } from "@/lib/content";
 
-export function Testimonials() {
+export function Testimonials({ items }: { items: PublicTestimonial[] }) {
+  if (items.length === 0) return null;
   return (
     <section id="feedback" className="bg-plum-900 py-20 text-white sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -17,18 +18,18 @@ export function Testimonials() {
         </Reveal>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-2">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.name} delay={i * 100} className={i === 1 ? "lg:mt-12" : ""}>
+          {items.map((t, i) => (
+            <Reveal key={t.id} delay={(i % 2) * 100} className={i % 2 === 1 ? "lg:mt-12" : ""}>
               <figure
                 className={`relative h-full border-2 p-8 sm:p-10 ${
-                  i === 0
+                  i % 2 === 0
                     ? "border-plum-950 bg-plum-950 shadow-[8px_8px_0_0_#e7b92c]"
                     : "border-plum-950 bg-plum-600 shadow-[8px_8px_0_0_#1f0833]"
                 }`}
               >
                 <Quote className="h-9 w-9 text-gold-400" aria-hidden />
-                <div className="mt-5 flex gap-1 text-gold-400" role="img" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, n) => (
+                <div className="mt-5 flex gap-1 text-gold-400" role="img" aria-label={`${t.rating} out of 5 stars`}>
+                  {Array.from({ length: t.rating }).map((_, n) => (
                     <Star key={n} className="h-5 w-5 fill-current" />
                   ))}
                 </div>
@@ -37,6 +38,7 @@ export function Testimonials() {
                 </blockquote>
                 <figcaption className="mt-7 border-t-2 border-white/15 pt-5 text-sm font-extrabold uppercase tracking-widest text-gold-400">
                   {t.name}
+                  {t.role && <span className="mt-1 block text-xs font-semibold normal-case tracking-normal text-white/60">{t.role}</span>}
                 </figcaption>
               </figure>
             </Reveal>

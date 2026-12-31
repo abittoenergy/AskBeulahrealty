@@ -37,3 +37,7 @@ export const alertAdminNewConsultant = (c: { name: string; email: string; phone:
 
 export const alertAdminNewLead = (l: Parameters<typeof t.mailAdminNewLead>[0]) =>
   notify(env.adminNotifyEmail, t.mailAdminNewLead(l, `${env.appUrl}/admin/leads`));
+
+// Team accounts (noreply mailbox)
+export const sendStaffInviteEmail = (to: string, name: string, token: string, role: "staff" | "admin") =>
+  account(to, t.mailStaffInvite(name, `${env.appUrl}/portal/reset-password?token=${token}`, role));

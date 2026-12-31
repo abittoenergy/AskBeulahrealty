@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Mail, Phone, Send } from "lucide-react";
-import { PLANS, SITE, whatsappLink } from "@/lib/site";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { MAPS_EMBED_URL, MAPS_URL, SITE, whatsappLink } from "@/lib/site";
+import type { PublicPlan } from "@/lib/content";
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { Reveal } from "./Reveal";
 import {
@@ -23,8 +24,8 @@ const SOCIALS = [
 const field =
   "w-full border-2 border-plum-600 bg-white px-4 py-3.5 font-medium text-ink placeholder:text-ink/40 outline-none transition focus:border-gold-400 focus:ring-4 focus:ring-gold-400/30";
 
-export function Contact() {
-  const [plan, setPlan] = useState<string>(PLANS[0].id);
+export function Contact({ plans }: { plans: PublicPlan[] }) {
+  const [plan, setPlan] = useState<string>(plans[0]?.id ?? "");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,12 +33,14 @@ export function Contact() {
     const name = String(data.get("name") ?? "").trim();
     const phone = String(data.get("phone") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
-    const selected = PLANS.find((p) => p.id === plan) ?? PLANS[0];
+    const selected = plans.find((p) => p.id === plan);
 
     const text = [
       "Hello AskBeulah Realty,",
       `My name is ${name}.`,
-      `I'm interested in The Highland Pinnacle Estate on the ${selected.label} plan (${selected.price}).`,
+      selected
+        ? `I'm interested in The Highland Pinnacle Estate on the ${selected.label} plan (${selected.price}).`
+        : "I'm interested in The Highland Pinnacle Estate.",
       message && `Message: ${message}`,
       `You can reach me on ${phone}.`,
     ]
@@ -100,6 +103,24 @@ export function Contact() {
             </a>
 
             <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-5 border-2 border-plum-600 p-5 transition-colors hover:border-gold-400"
+            >
+              <span className="grid h-12 w-12 shrink-0 place-items-center bg-gold-400 text-plum-950">
+                <MapPin className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-bold uppercase tracking-widest text-white/55">
+                  Visit us · Open in Google Maps
+                </span>
+                <span className="block text-lg font-black leading-snug tracking-tight sm:text-xl">{SITE.address.street}</span>
+                <span className="block text-sm font-semibold text-white/70">{SITE.address.city}</span>
+              </span>
+            </a>
+
+            <a
               href={whatsappLink("Hello AskBeulah Realty, I'd like to make an enquiry.")}
               target="_blank"
               rel="noopener noreferrer"
@@ -152,12 +173,13 @@ export function Contact() {
                 <input name="phone" required type="tel" autoComplete="tel" placeholder="080 0000 0000" className={field} />
               </label>
 
+              {plans.length > 0 && (
               <fieldset>
                 <legend className="mb-2 block text-xs font-extrabold uppercase tracking-widest text-plum-800">
                   Payment plan
                 </legend>
-                <div className="grid grid-cols-3 gap-3">
-                  {PLANS.map((p) => (
+                <div className={`grid gap-3 ${plans.length === 1 ? "grid-cols-1" : plans.length === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"}`}>
+                  {plans.map((p) => (
                     <label key={p.id} className="cursor-pointer">
                       <input
                         type="radio"
@@ -175,6 +197,7 @@ export function Contact() {
                   ))}
                 </div>
               </fieldset>
+              )}
 
               <label className="block">
                 <span className="mb-2 block text-xs font-extrabold uppercase tracking-widest text-plum-800">
@@ -195,6 +218,37 @@ export function Contact() {
               This opens WhatsApp with your details already filled in.
             </p>
           </form>
+        </Reveal>
+      </div>
+
+      <div className="mx-auto mt-14 max-w-7xl px-5 sm:px-8">
+        <Reveal>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-gold-400">Our office</p>
+              <p className="mt-2 text-xl font-black tracking-tight sm:text-2xl">
+                {SITE.address.street}, {SITE.address.city}
+              </p>
+            </div>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-gold-400 hover:text-white"
+            >
+              <MapPin className="h-4 w-4" /> Get directions
+            </a>
+          </div>
+          <div className="mt-5 border-2 border-plum-600">
+            <iframe
+              title="AskBeulah Realty on Google Maps"
+              src={MAPS_EMBED_URL}
+              className="block h-72 w-full border-0 sm:h-96"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         </Reveal>
       </div>
     </section>

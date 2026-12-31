@@ -5,7 +5,11 @@ import { usePathname } from "next/navigation";
 import {
   CircleDollarSign,
   LayoutDashboard,
+  MessageSquareQuote,
+  Newspaper,
   Settings,
+  Tags,
+  UserCog,
   UserCircle,
   Users,
   UsersRound,
@@ -19,6 +23,10 @@ const ICONS = {
   consultants: UsersRound,
   commissions: CircleDollarSign,
   settings: Settings,
+  plans: Tags,
+  blog: Newspaper,
+  feedback: MessageSquareQuote,
+  staff: UserCog,
 } satisfies Record<string, LucideIcon>;
 
 export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; exact?: boolean };

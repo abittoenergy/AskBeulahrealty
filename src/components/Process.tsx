@@ -7,7 +7,7 @@ const STEPS = [
   },
   {
     title: "Choose a plan",
-    text: "Settle on the 3, 6 or 12 month plan that fits your budget.",
+    text: "Settle on the payment plan that fits your budget.",
   },
   {
     title: "Make your payments",

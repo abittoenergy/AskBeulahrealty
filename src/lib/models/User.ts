@@ -15,6 +15,8 @@ const userSchema = new Schema(
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: USER_ROLES, default: "consultant", index: true },
     status: { type: String, enum: USER_STATUSES, default: "unverified", index: true },
+    /** Only used for staff accounts. Admins can do everything. */
+    permissions: { type: [String], default: [] },
     referralCode: { type: String, unique: true, sparse: true, uppercase: true },
 
     emailVerifiedAt: { type: Date, default: null },

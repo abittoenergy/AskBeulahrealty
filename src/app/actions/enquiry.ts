@@ -5,6 +5,7 @@ import { connectDB } from "@/lib/db";
 import { Lead } from "@/lib/models/Lead";
 import { User } from "@/lib/models/User";
 import { alertAdminNewLead, sendNewReferralEmail } from "@/lib/mail/send";
+import { resolvePlan } from "@/lib/plans";
 import { rateLimit } from "@/lib/ratelimit";
 import { REF_COOKIE } from "@/lib/constants";
 import { enquirySchema, formDataToObject } from "@/lib/validation";
@@ -29,6 +30,7 @@ export async function submitEnquiry(formData: FormData): Promise<{ ok: boolean }
 
     const lead = await Lead.create({
       ...parsed.data,
+      ...(await resolvePlan(parsed.data.plan)),
       consultant: consultant?._id ?? null,
       source: "website",
     });
@@ -37,7 +39,7 @@ export async function submitEnquiry(formData: FormData): Promise<{ ok: boolean }
       alertAdminNewLead({
         name: lead.name,
         phone: lead.phone,
-        plan: lead.plan,
+        plan: lead.planLabel,
         source: "website",
         consultant: consultant?.name,
         message: lead.message,

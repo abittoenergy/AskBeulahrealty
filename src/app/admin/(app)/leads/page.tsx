@@ -1,7 +1,8 @@
+import { requirePermission } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import { ChevronDown } from "lucide-react";
 import { naira } from "@/lib/consultants";
-import { LEAD_STATUSES, LEAD_STATUS_LABELS, PLAN_LABELS, type PlanId } from "@/lib/constants";
+import { LEAD_STATUSES, LEAD_STATUS_LABELS, planLabelFor } from "@/lib/constants";
 import { getAdminLeads, parseEnum, parsePage } from "@/lib/queries";
 import { CommissionBadge, EmptyState, FilterTabs, LeadBadge, PageHeader, Pagination, formatDate } from "@/components/ui";
 import { LeadEditForm } from "@/components/admin/LeadEditForm";
@@ -9,6 +10,7 @@ import { LeadEditForm } from "@/components/admin/LeadEditForm";
 export const metadata: Metadata = { title: "Leads" };
 
 export default async function AdminLeadsPage({ searchParams }: PageProps<"/admin/leads">) {
+  await requirePermission("leads");
   const sp = await searchParams;
   const status = parseEnum(sp.status, LEAD_STATUSES);
   const page = parsePage(sp.page);
@@ -46,7 +48,7 @@ export default async function AdminLeadsPage({ searchParams }: PageProps<"/admin
                       {l.email && ` · ${l.email}`}
                     </p>
                     <p className="mt-2 text-sm font-medium text-ink/60">
-                      {l.plan ? PLAN_LABELS[l.plan as PlanId] : "No plan chosen"} ·{" "}
+                      {l.plan ? planLabelFor(l.plan, l.planLabel) : "No plan chosen"} ·{" "}
                       {l.consultant ? `Consultant: ${l.consultant.name}` : "Direct enquiry"} ·{" "}
                       {l.source === "website" ? "Website" : "Added by consultant"} · {formatDate(l.createdAt)}
                     </p>

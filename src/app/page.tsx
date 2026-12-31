@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { BlogPreview } from "@/components/BlogPreview";
 import { Consultants } from "@/components/Consultants";
 import { Contact } from "@/components/Contact";
 import { Estate } from "@/components/Estate";
@@ -11,23 +12,31 @@ import { Properties } from "@/components/Properties";
 import { Services } from "@/components/Services";
 import { Testimonials } from "@/components/Testimonials";
 import { WhyUs } from "@/components/WhyUs";
+import { getPublicPlans, getPublicTestimonials, getPublishedPosts } from "@/lib/content";
 
-export default function Home() {
+export default async function Home() {
+  const [plans, feedback, posts] = await Promise.all([
+    getPublicPlans(),
+    getPublicTestimonials(),
+    getPublishedPosts(3),
+  ]);
+
   return (
     <>
       <Header />
       <main>
-        <Hero />
+        <Hero plans={plans} />
         <About />
         <WhyUs />
         <Services />
         <Properties />
         <Estate />
-        <Plans />
+        <Plans plans={plans} />
         <Process />
-        <Testimonials />
+        <Testimonials items={feedback} />
+        <BlogPreview posts={posts} />
         <Consultants />
-        <Contact />
+        <Contact plans={plans} />
       </main>
       <Footer />
       <FloatingWhatsApp />

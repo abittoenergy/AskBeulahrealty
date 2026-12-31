@@ -1,3 +1,4 @@
+import { requirePermission } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import { naira } from "@/lib/consultants";
 import { getAdminLeads, getAdminStats, parseEnum, parsePage } from "@/lib/queries";
@@ -7,6 +8,7 @@ import { markCommissionPaidAction } from "../../actions";
 export const metadata: Metadata = { title: "Commissions" };
 
 export default async function CommissionsPage({ searchParams }: PageProps<"/admin/commissions">) {
+  await requirePermission("commissions");
   const sp = await searchParams;
   const filter = parseEnum(sp.status, ["pending", "paid"] as const) ?? "pending";
   const page = parsePage(sp.page);

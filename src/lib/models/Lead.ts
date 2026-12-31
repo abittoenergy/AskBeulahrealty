@@ -3,7 +3,6 @@ import {
   COMMISSION_STATUSES,
   LEAD_SOURCES,
   LEAD_STATUSES,
-  PLAN_IDS,
 } from "../constants";
 
 const leadSchema = new Schema(
@@ -15,7 +14,9 @@ const leadSchema = new Schema(
     phone: { type: String, required: true, trim: true, maxlength: 30 },
     email: { type: String, trim: true, lowercase: true, maxlength: 160, default: "" },
     estate: { type: String, default: "The Highland Pinnacle Estate" },
-    plan: { type: String, enum: [...PLAN_IDS, ""], default: "" },
+    /** Slug of the plan the client chose, and its label at the time (plans can be renamed later). */
+    plan: { type: String, trim: true, maxlength: 60, default: "" },
+    planLabel: { type: String, trim: true, maxlength: 120, default: "" },
     message: { type: String, trim: true, maxlength: 1000, default: "" },
 
     status: { type: String, enum: LEAD_STATUSES, default: "new", index: true },

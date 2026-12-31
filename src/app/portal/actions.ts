@@ -22,6 +22,7 @@ import {
   sendPasswordResetEmail,
   sendVerificationEmail,
 } from "@/lib/mail/send";
+import { resolvePlan } from "@/lib/plans";
 import { rateLimit } from "@/lib/ratelimit";
 import type { FormState } from "@/lib/form-state";
 import {
@@ -176,7 +177,7 @@ export async function loginAction(_: FormState, formData: FormData): Promise<For
 export async function logoutAction() {
   const user = await getCurrentUser();
   await destroySession();
-  redirect(user?.role === "admin" ? "/admin/login" : "/portal/login");
+  redirect(user && user.role !== "consultant" ? "/admin/login" : "/portal/login");
 }
 
 export async function forgotPasswordAction(_: FormState, formData: FormData): Promise<FormState> {
@@ -217,7 +218,7 @@ export async function resetPasswordAction(_: FormState, formData: FormData): Pro
   user.resetTokenExpires = null;
   await user.save();
 
-  redirect(user.role === "admin" ? "/admin/login?reset=1" : "/portal/login?reset=1");
+  redirect(user.role !== "consultant" ? "/admin/login?reset=1" : "/portal/login?reset=1");
 }
 
 /* ------------------------------------------------------------------ */
@@ -234,6 +235,7 @@ export async function createLeadAction(_: FormState, formData: FormData): Promis
   await connectDB();
   const lead = await Lead.create({
     ...parsed.data,
+    ...(await resolvePlan(parsed.data.plan)),
     consultant: me.id,
     source: "consultant",
   });
@@ -241,7 +243,7 @@ export async function createLeadAction(_: FormState, formData: FormData): Promis
   await alertAdminNewLead({
     name: lead.name,
     phone: lead.phone,
-    plan: lead.plan,
+    plan: lead.planLabel,
     source: "consultant",
     consultant: me.name,
     message: lead.message,

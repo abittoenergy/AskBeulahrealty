@@ -18,7 +18,7 @@ export function ReferralCard({ code, link }: { code: string; link: string }) {
   }
 
   const share = `https://wa.me/?text=${encodeURIComponent(
-    `Take a look at The Highland Pinnacle Estate in Trans-Woji, Port Harcourt, with 3, 6 and 12 month payment plans: ${link}`,
+    `Take a look at The Highland Pinnacle Estate in Trans-Woji, Port Harcourt, with flexible payment plans: ${link}`,
   )}`;
 
   return (

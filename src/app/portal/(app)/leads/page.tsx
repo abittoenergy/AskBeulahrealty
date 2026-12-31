@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { requireConsultant } from "@/lib/auth/dal";
 import { naira } from "@/lib/consultants";
-import { LEAD_STATUSES, LEAD_STATUS_LABELS, PLAN_LABELS, type PlanId } from "@/lib/constants";
+import { LEAD_STATUSES, LEAD_STATUS_LABELS, planLabelFor } from "@/lib/constants";
 import { getConsultantLeads, parseEnum, parsePage } from "@/lib/queries";
 import {
   CommissionBadge,
@@ -73,7 +73,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/portal/lea
                       {l.source === "website" ? "Via your link" : "Added by you"}
                     </p>
                   </td>
-                  <td className={td}>{l.plan ? PLAN_LABELS[l.plan as PlanId] : "-"}</td>
+                  <td className={td}>{l.plan ? planLabelFor(l.plan, l.planLabel) : "-"}</td>
                   <td className={td}>
                     <LeadBadge status={l.status} />
                   </td>

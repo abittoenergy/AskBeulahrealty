@@ -1,17 +1,19 @@
 import { ArrowRight, MapPin } from "lucide-react";
+import type { PublicPlan } from "@/lib/content";
 import { ESTATE, whatsappLink } from "@/lib/site";
 import { EstateScene } from "./EstateScene";
 import { WhatsAppIcon } from "./icons";
 
-const TICKER = [
-  "The Highland Pinnacle Estate",
-  "Trans-Woji, Port Harcourt",
-  "From ₦45M",
-  "3, 6 or 12 month plans",
-  "Necessary documentation",
-];
-
-export function Hero() {
+export function Hero({ plans }: { plans: PublicPlan[] }) {
+  // "From" shows the highlighted plan (the lowest price) if there is one.
+  const from = plans.find((p) => p.featured) ?? plans[0];
+  const TICKER = [
+    "The Highland Pinnacle Estate",
+    "Trans-Woji, Port Harcourt",
+    ...(from ? [`From ${from.price}`] : []),
+    "Flexible payment plans",
+    "Necessary documentation",
+  ];
   return (
     <>
       <section id="top" className="bg-plum-900 pt-20 text-white">
